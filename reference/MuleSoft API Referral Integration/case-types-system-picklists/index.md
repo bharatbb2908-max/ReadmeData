@@ -14,6 +14,6 @@ These specific fields must be addressed with an exact set of permitted values. I
 To ensure successful API requests and avoid errors, please go through the documentation sections below to see all the restricted fields and their exact allowed values:
 
 - [**Supported Case Types**](doc:supported-case-types) — A complete, comprehensive list of all valid case types for the intake engine.
-- [**Demographics & States**](doc:demographics-and-states) — Valid values for Gender, Marital Status, Relationship to Client, and State.
+- [**Demographics & States**](doc:demographics-states) — Valid values for Gender, Marital Status, Relationship to Client, and State.
 
 <br />
