@@ -1,5 +1,5 @@
 ---
-title: Main Active Case Types & System Picklist SchemasPage
+title: Case Types & System Picklists
 deprecated: false
 hidden: false
 metadata:
