@@ -44,6 +44,6 @@ To ensure a seamless integration, please review the dedicated configuration guid
 - **Authentication & Security:** Detailed protocols for formatting your HTTP Basic Authentication client credentials.
 - **Duplicate Record Handling:** Structural rules regarding the automated 4-point deduplication matching logic to prevent redundant case creation.
 - **Document Categorization:** The complete mapping index for the numeric file keys (e.g., `101` through `115`, and `999`) required to properly route your attachments.
-- **Validation & Picklist Values:** Strict system picklist options for fields such as genders, marital statuses, relationships, states, and supported case types.
+- **Case Types & System Picklists:** Strict system picklist options for fields such as genders, marital statuses, relationships, states, and supported case types.
 
 <br />
