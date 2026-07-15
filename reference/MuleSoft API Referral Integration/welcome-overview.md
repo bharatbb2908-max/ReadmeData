@@ -5,32 +5,45 @@ hidden: false
 metadata:
   robots: index
 ---
-# Welcome to the Referral API Documentation
+# Welcome to the Referral API Integration Guide
 
-The Weitz & Luxenberg Partner Referral API provides an automated, high-performance gateway for partner firms to securely transmit legal case intakes and associated physical documentation directly into our Salesforce engine (powered by Litify).
+The Weitz & Luxenberg Partner Referral API provides an automated, high-performance gateway for partner firms to securely transmit legal case intakes and associated physical documentation directly into our Salesforce (Litify) engine.
 
-By migrating to this system-to-system integration, partner firms can automate data exchange, reduce administrative overhead, and drastically accelerate the document classification timeline.
+By migrating to this system-to-system integration, your firm can automate data exchange, reduce administrative overhead, and drastically accelerate the document classification timeline.
 
-## Supported Integration Patterns
+## Endpoint Navigation & Architecture
 
-The API operates over a single, highly flexible multipart framework. Depending on the keys and files provided in your request payload, the backend engine intelligently routes the transaction through one of three distinct processing flows:
+To interact with this API, you will construct a `multipart/form-data` request and send it to the endpoint URL provided in the **Referrals** section of this documentation (see **Submit Referrals or Upload Documents** in the left sidebar).
 
-### 1. New Intake Processing (Data + Documents)
+The endpoint is highly dynamic. Depending on the keys and files provided in your payload, the backend engine intelligently routes your request through one of three distinct processing flows:
 
-- **Trigger Condition:** The `SalesforceIntakeId` field inside your metadata JSON is submitted as a blank string (`""`), and one or more physical document streams are attached to the request.
-- **System Actions:** The intake engine dynamically creates a new client Party record, establishes a corresponding Intake record, logs the referral tracking metrics, and hands off the attached files to our background processing queues.
-- **API Behavior:** You will receive a synchronous `200 OK` response with `Status = Accepted`. File classification, tagging, and validation execute asynchronously to guarantee sub-second HTTP response times.
+### 1. Complete Intake (Data + Documents)
 
-### 2. Micro-Intake Processing (Data Only)
+- **Integration Scenario:** Use this pattern to transmit a brand-new case referral alongside its supporting physical documents in a single transaction.
+- **Payload Construction:** Create a request to the endpoint URL. Inside your `masterdata` JSON block, you must pass an empty string (`""`) for the `SalesforceIntakeId`. Simultaneously, append your physical file streams to the multipart array using their corresponding numeric category keys (e.g., `101`, `115`).
+- **System Execution & Response:** The API asynchronously provisions the new client Party and Intake records, then triggers the background file categorization queue. You will receive a synchronous `200 OK` response with `Status = Accepted`.
 
-- **Trigger Condition:** The `SalesforceIntakeId` is submitted as a blank string (`""`), and absolutely no file parts are attached to the multipart payload.
-- **System Actions:** The engine performs immediate data validation and record creation for the client Party and core Intake details.
-- **API Behavior:** The engine returns a synchronous `200 OK` response with `Status = Success`. The payload returns the newly generated `IntakeId`, which you should store in your system for future document updates.
+### 2. Data-Only Intake (No Documents)
 
-### 3. Asynchronous Document Upload (Existing Intake Only)
+- **Integration Scenario:** Use this pattern when you need to provision a new case referral but do not yet have the physical documents to attach.
+- **Payload Construction:** Route a request to the endpoint containing your complete `masterdata` JSON block, ensuring the `SalesforceIntakeId` is set to `""`. Do not append any file parts to the multipart array.
+- **System Execution & Response:** The system performs immediate, synchronous data validation to generate the records. You will receive a `200 OK` response with `Status = Success`. This response payload will return your newly generated `IntakeId`, which you must store in your system to route future document uploads.
 
-- **Trigger Condition:** A valid, 18-character Salesforce record ID is populated inside the `SalesforceIntakeId` field, and physical document streams are attached.
-- **System Actions:** The engine bypasses new record creation, performs an immediate validation check to ensure the target Intake exists, and immediately offloads the files to our background intake pipeline.
-- **API Behavior:** Returns a synchronous `200 OK` response with `Status = Accepted`. Files are linked automatically to the specified record.
+### 3. Document Uploads (Existing Intake Only)
+
+- **Integration Scenario:** Use this pattern to attach supplemental or trailing documents to a case referral that already exists in our system.
+- **Payload Construction:** Within the `masterdata` block of your request, populate the `SalesforceIntakeId` field with the target 18-character Salesforce record ID. Append the new physical file streams to the multipart request.
+- **System Execution & Response:** The engine bypasses new account creation workflows, validates the existing record, and links the inbound files directly to the designated case. You will receive a `200 OK` response with `Status = Accepted`.
+
+***
+
+## Exploring the Documentation
+
+To ensure a seamless integration, please review the dedicated configuration guides in the sidebar before building your first request payload:
+
+- **Authentication & Security:** Detailed protocols for formatting your HTTP Basic Authentication client credentials.
+- **Duplicate Record Handling:** Structural rules regarding the automated 4-point deduplication matching logic to prevent redundant case creation.
+- **Document Categorization:** The complete mapping index for the numeric file keys (e.g., `101` through `115`, and `999`) required to properly route your attachments.
+- **Validation & Picklist Values:** Strict system picklist options for fields such as genders, marital statuses, relationships, states, and supported case types.
 
 <br />
