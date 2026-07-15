@@ -39,7 +39,7 @@ paths:
         complete mapping index for numeric file keys (`101` through `115`, and
         `999`).
 
-        * **[Validation & Picklist Values](doc:validation-picklist-values):**
+        * **[Case Types & System Picklists](doc:case-types-system-picklists):**
         Strict system picklist options for genders, marital statuses,
         relationships, states, and supported case types.
 
