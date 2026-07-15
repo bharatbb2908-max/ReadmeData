@@ -12,6 +12,6 @@ To preserve system alignment, specific fields inside the `masterdata` JSON block
 For specific API implementation details and valid string values, please refer to the following documentation pages:
 
 - [**Client Demographics & Geographic States**](./demographics-and-states.md) — Valid values for Gender, Marital Status, Relationship to Client, and State.
-- [**System Active Litigation Names (Case Types)**](./litigation-case-types.md) — A complete, comprehensive list of all valid case types for the intake engine.
+- [**System Active Litigation Names (Case Types)**](https://weitz-luxenberg-referral-api.readme.io/update/reference/supported-case-types.md) — A complete, comprehensive list of all valid case types for the intake engine.
 
 <br />
