@@ -41,10 +41,10 @@ The endpoint is highly dynamic. Depending on the keys and files provided in your
 
 To ensure a seamless integration, please review the dedicated configuration guides in the sidebar before building your first request payload:
 
-- **Authentication & Security:** Detailed protocols for formatting your HTTP Basic Authentication client credentials.
-- **Duplicate Record Handling:** Structural rules regarding the automated 4-point deduplication matching logic to prevent redundant case creation.
-- **Document Categorization:** The complete mapping index for the numeric file keys (e.g., `101` through `115`, and `999`) required to properly route your attachments.
-- **Case Types & System Picklists:** Strict system picklist options for fields such as genders, marital statuses, relationships, states, and supported case types.
-- **Referrals:&#x20;**&#x41;n overview of the referral workflow, including the three core interaction patterns for submitting data and documents.
+- [**Authentication & Security**](doc:authentication-security)**:** Detailed protocols for formatting your HTTP Basic Authentication client credentials.
+- [**Duplicate Record Handling**](doc:duplicate-record-handling)**:** Structural rules regarding the automated 4-point deduplication matching logic to prevent redundant case creation.
+- [**Document Categorization**](doc:document-categorization)**:** The complete mapping index for the numeric file keys (e.g., `101` through `115`, and `999`) required to properly route your attachments.
+- [**Case Types & System Picklists**](doc:case-types-system-picklists)**:** Strict system picklist options for fields such as genders, marital statuses, relationships, states, and supported case types.
+- [**Referrals**](doc:referrals)**:&#x20;**&#x41;n overview of the referral workflow, including the three core interaction patterns for submitting data and documents.
 
 <br />
