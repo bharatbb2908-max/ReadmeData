@@ -1,212 +1,64 @@
 openapi: 3.0.3
 info:
-  title: MuleSoft API Referral Integration
+  title: Weitz & Luxenberg Referral API
   version: 1.0.0
   description: >
-    Legal case intake API for ingesting referrals from partner firms into
-    Salesforce (Litify).
-
-
-    Security:
-
-    - This API is protected using HTTP Basic Authentication.
-
-    - Vendors must provide a valid Client ID and Client Secret to access the
-    endpoint.
-
-    - Username = Client ID
-
-    - Password = Client Secret
-
-
-    This endpoint supports three request patterns based on the incoming
-    multipart payload:
-
-
-    1. New Intake + Files
-       - Condition: `SalesforceIntakeId` is blank and file parts are attached
-       - Behavior: creates Party and Intake, then starts file processing asynchronously
-       - Synchronous response: `Status = Accepted`
-       - If a duplicate intake is found instead of creating a new one, response is `Status = Duplicate Intake Found`
-
-    2. New Intake, Data Only
-       - Condition: `SalesforceIntakeId` is blank and no file parts are attached
-       - Behavior: creates Party and Intake only
-       - Synchronous response: `Status = Success`
-       - If a duplicate intake is found instead of creating a new one, response is `Status = Duplicate Intake Found`
-
-    3. Existing Intake + Files
-       - Condition: `SalesforceIntakeId` is provided and file parts are attached
-       - Behavior: validates the Intake exists, then starts file processing asynchronously against that Intake
-       - Synchronous response: `Status = Accepted`
-
-    Duplicate intake detection:
-
-    - During new-intake creation, the API checks for an existing intake using
-    the incoming client first name, client last name, litigation/case type, and
-    referral source ID.
-
-    - If all four values match an existing intake, the API returns the first
-    matching IntakeId and does not create a new intake.
-
-
-    Fatal 400 errors are returned for cases such as:
-
-    - missing required `masterdata`
-
-    - invalid or malformed JSON in `masterdata`
-
-    - provided `SalesforceIntakeId` does not exist
-
-    - `SalesforceIntakeId` was provided but no files were attached
-
-    - unrecognized multipart payload structure
-
-
-    Authentication failures return `401 Unauthorized`.
+    Unified endpoint for processing partner firm legal referrals and physical
+    document uploads directly into Salesforce (Litify).
 servers:
   - url: https://intake-referrals.weitzlux.com
-    description: Sandbox
+    description: Sandbox Environment
 tags:
   - name: Referrals
-    description: >-
-      Submit new referrals, create new intakes, or upload files to an existing
-      intake.
-security:
-  - basicAuth: []
+    description: Manage case intake payloads and file arrays.
 paths:
   /v1/referralsTEST:
     post:
       tags:
         - Referrals
-      summary: Submit a new referral or upload files to an existing intake
+      summary: Submit a new referral or upload documents to an existing intake
       description: >
-        Accepts a `multipart/form-data` request containing:
+        This endpoint processes all partner firm interactions through a unified
+        `multipart/form-data` structure. 
 
 
-        - `masterdata` (required): JSON payload with client, contact, and intake
-        details
+        ### ⚠️ Integration Notice
 
-        - file parts (optional): documents uploaded using strict numeric field
-        names such as (`101` through `114`, and `999`).
+        Before configuring your application payload, please thoroughly review
+        the dedicated **Guides** in the sidebar to ensure strict data
+        compliance:
 
+        * **Authentication & Security:** Detailed protocols for client
+        credential headers.
 
-        ---
+        * **Duplicate Record Handling:** Structural rules regarding the
+        automated 4-point deduplication matching logic.
 
+        * **Document Categorization:** The complete mapping index for numeric
+        file keys (`101` through `114`, and `999`).
 
-        **Document Overview & Usage:**
-
-        To ensure accurate intake processing, please categorize your documents
-        using the provided numeric keys. Our system uses these keys to
-        automatically tag and file your documents directly into the
-        corresponding category in the system. 
-
-
-        | Key | Document Category |
-
-        | :--- | :--- |
-
-        | **101** | Audit Trail |
-
-        | **102** | Correspondence |
-
-        | **103** | Death Certificate |
-
-        | **104** | Form DD 214 |
-
-        | **105** | Form DD 2870 |
-
-        | **106** | HIPAA - Plaintiff |
-
-        | **107** | HIPAA - VA |
-
-        | **108** | HITECH HIPAA |
-
-        | **109** | Medical Records: Client |
-
-        | **110** | Referral HIPAA |
-
-        | **111** | Referral Questionnaire |
-
-        | **112** | Retainer |
-
-        | **113** | Retainer Addendum |
-
-        | **114** | SF-180 Form |
-
-        | **999** | **Uncategorized:** For ZIP archives or documents not fitting
-        the categories above use this key; these files are routed for review and
-        categorization. |
+        * **Validation & Picklist Values:** Strict system picklist options for
+        genders, marital statuses, relationships, states, and supported case
+        types.
 
 
         ---
 
 
-        **Recommended Testing Approach:**
-
-        For the best experience testing this endpoint, we recommend using
-        Postman.
+        ### The 3 Core Integration Use Cases
 
 
-        When configuring your request in Postman:
+        1. **Use Case 1: New Intake (Data + Documents)**
+           * *Payload Configuration:* Set `SalesforceIntakeId` to `""` (blank) within the `masterdata` block and append physical file streams to their corresponding category number keys.
+           * *System Action:* Asynchronously creates records and triggers the file categorization queue.
 
+        2. **Use Case 2: New Intake (Data Only)**
+           * *Payload Configuration:* Set `SalesforceIntakeId` to `""` (blank) within the `masterdata` block and attach absolutely no file parts to the multipart array.
+           * *System Action:* Performs synchronous data validation and returns the newly generated `IntakeId`.
 
-        * **Authentication:** Go to the Authorization tab, select Basic Auth,
-        and enter your Client ID (Username) and Client Secret (Password) in the
-        header.
-
-        * **Body Format:** Set the body format to `form-data`.
-
-        * **JSON Payload:** Set the `masterdata` key row explicitly to a type of
-        Text and configure its individual line Content-Type explicitly as
-        `application/json`.
-
-        * **File Attachments:** Change the key type from Text to File for
-        document uploads.
-          * Use keys `101` through `114` to attach their respective classified file types.
-          * Use key `999` to attach ZIP archives or any uncategorized files.
-
-        ---
-
-
-        Authentication:
-
-        - This operation requires HTTP Basic Authentication.
-
-        - Please use the provided Username and Password for the access.
-
-
-        Routing behavior:
-
-
-        - If `masterdata.SalesforceIntakeId` is blank and files are present, the
-        API creates a new Party and Intake, then queues file processing in the
-        background.
-
-        - If `masterdata.SalesforceIntakeId` is blank and no files are present,
-        the API creates a new Party and Intake only.
-
-        - If `masterdata.SalesforceIntakeId` is present and files are attached,
-        the API validates that Intake and then queues file processing in the
-        background.
-
-        - If a matching duplicate intake is found during new-intake creation, no
-        new intake is created and the existing IntakeId is returned.
-
-
-        Duplicate intake matching rules:
-
-
-        - client first name must match
-
-        - client last name must match
-
-        - litigation / case type must match
-
-        - referral source ID must match
-
-        - when all four values align, the API uses the first matching IntakeId
-        and skips new intake creation
+        3. **Use Case 3: Existing Intake (Documents Only)**
+           * *Payload Configuration:* Populate the target 18-character Salesforce record ID within the `SalesforceIntakeId` field of your `masterdata` string, and append physical file streams.
+           * *System Action:* Bypasses new account workflows and links files directly to the target case file.
       security:
         - basicAuth: []
       requestBody:
@@ -221,151 +73,41 @@ paths:
                 '101':
                   type: string
                   format: binary
-                  description: Audit Trail document
+                  description: Optional binary stream for Audit Trail documents.
                 '102':
                   type: string
                   format: binary
-                  description: Correspondence documents
-                '103':
-                  type: string
-                  format: binary
-                  description: Death Certificate document
-                '104':
-                  type: string
-                  format: binary
-                  description: Form DD 214 document
-                '105':
-                  type: string
-                  format: binary
-                  description: Form DD 2870 document
-                '106':
-                  type: string
-                  format: binary
-                  description: HIPAA - Plaintiff document
-                '107':
-                  type: string
-                  format: binary
-                  description: HIPAA - VA document
-                '108':
-                  type: string
-                  format: binary
-                  description: HITECH HIPAA document
-                '109':
-                  type: string
-                  format: binary
-                  description: 'Medical Records: Client document'
-                '110':
-                  type: string
-                  format: binary
-                  description: Referral HIPAA document
-                '111':
-                  type: string
-                  format: binary
-                  description: Referral Questionnaire document
-                '112':
-                  type: string
-                  format: binary
-                  description: Retainer document
-                '113':
-                  type: string
-                  format: binary
-                  description: Retainer Addendum document
-                '114':
-                  type: string
-                  format: binary
-                  description: SF-180 Form document
+                  description: Optional binary stream for Correspondence documents.
                 '999':
                   type: string
                   format: binary
                   description: >-
-                    Uncategorized files, including ZIP archives. ZIP files are
-                    extracted and supported files are sent to MuleSoft IDP for
-                    categorization. Unsupported or unclassified files remain in
-                    Salesforce under the Other category.
+                    Optional binary stream for Uncategorized files / ZIP
+                    archives.
                 masterdata:
                   type: string
-                  description: >
-                    JSON payload containing client demographics, intake
-                    metadata, and optional SalesforceIntakeId.
-
-                    Leave `SalesforceIntakeId` blank for new intake creation.
-
-                    Provide `SalesforceIntakeId` only when uploading files to an
-                    existing intake.
+                  description: >-
+                    Stringified JSON block containing client demographics and
+                    intake metadata.
                   example: |
                     {
                       "SalesforceIntakeId": "",
                       "APIConsumerName": "Test Consumer",
                       "ClientFirstName": "Paul",
                       "ClientLastName": "Smith",
-                      "ClientMiddleName": "",
                       "ClientDateOfBirth": "1/21/1962",
-                      "ClientDateOfDeath": "",
                       "ClientGender": "Male",
-                      "ClientMaritalStatus": "",
+                      "ClientMaritalStatus": "Single",
                       "ClientPhone": "(555) 555-5555",
-                      "ClientHomePhone": "",
-                      "ClientWorkPhone": "",
-                      "ClientCellPhone": "",
-                      "ClientLanguage": "English",
                       "ClientEmailAddress": "psmith@aol.com",
-                      "ExternalGUID": "049344d9-f96d-4b32-92e6-e53450ff3a69",
                       "ReferralSourceID": "049344d9",
-                      "ReferralQuestionnaireOutput": "Test Questions",
-                      "ClientAddress1": "1235 Principal Way",
-                      "ClientAddress2": "",
-                      "ClientCity": "New York",
-                      "ClientState": "New York",
-                      "ClientZip": "18466",
-                      "ClientSSN": "123-45-6789",
-                      "ContactFirstName": "Paul",
-                      "ContactLastName": "Smith",
-                      "ContactSSN": "123-45-6789",
-                      "ContactGender": "Male",
-                      "ContactAddress1": "1235 Principal Way",
-                      "ContactAddress2": "",
-                      "ContactCity": "New York",
-                      "ContactState": "New York",
-                      "ContactZip": "18466",
-                      "ContactLanguage": "English",
-                      "RelationshipToClient": "",
-                      "ContactPhoneNumber": "(555) 555-1234",
-                      "ContactHomePhone": "",
-                      "ContactWorkPhone": "",
-                      "ContactCellPhone": "",
-                      "ContactEmailAddress": "psmith@aol.com",
-                      "OtherContacts": [],
-                      "Usage": [],
-                      "Injury": [],
-                      "QuestionnaireData": [],
-                      "Comments": "",
-                      "RetainerSentDate": "03/19/2025",
-                      "RetainerSignedDate": "03/21/2025",
-                      "RetainerReceivedDate": "03/19/2025",
-                      "Litigation": "PFAS Personal Injury",
-                      "CampaignCode": "C-10343",
-                      "IntakeStatus": "Doc Validation"
+                      "Litigation": "PFAS Personal Injury"
                     }
-            encoding:
-              masterdata:
-                contentType: application/json
       responses:
         '200':
-          description: >
-            Request accepted or completed successfully depending on routing
-            outcome.
-
-            This endpoint can return one of the following success shapes:
-
-            - Accepted: new intake created and files queued for background
-            processing
-
-            - Success: new intake created with no files
-
-            - Accepted: files queued for an existing IntakeId
-
-            - Duplicate Intake Found: matching intake already exists, so no new
-            intake was created
+          description: >-
+            Request completed or accepted successfully. Select an execution
+            state to view expected shapes.
           content:
             application/json:
               schema:
@@ -375,7 +117,7 @@ paths:
                   - $ref: '#/components/schemas/DuplicateIntakeResponse'
               examples:
                 newIntakeWithFilesAccepted:
-                  summary: New intake created, files queued asynchronously
+                  summary: Success - New Intake + Files Accepted
                   value:
                     TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
                     Status: Accepted
@@ -384,7 +126,7 @@ paths:
                       started in the background.
                     IntakeId: a2pXXXXXXXXXXXXXXX
                 dataOnlySuccess:
-                  summary: New intake created, no files attached
+                  summary: Success - Intake Created (No Files)
                   value:
                     Transaction_Id: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
                     Status: Success
@@ -393,7 +135,7 @@ paths:
                       IntakeId for any future document uploads.
                     IntakeId: a2pXXXXXXXXXXXXXXX
                 existingIntakeFilesAccepted:
-                  summary: Existing intake validated, files queued asynchronously
+                  summary: Success - Existing Intake Files Ingested
                   value:
                     TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
                     Status: Accepted
@@ -402,21 +144,21 @@ paths:
                       provided IntakeId.
                     IntakeId: a2pXXXXXXXXXXXXXXX
                 duplicateIntakeFound:
-                  summary: Duplicate intake detected, no new intake created
+                  summary: Deduplication - Matching Record Located
                   value:
                     TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
                     Status: Duplicate Intake Found
                     Message: Matching intake already exists. No new intake was created.
                     IntakeId: a2pXXXXXXXXXXXXXXX
         '400':
-          description: Fatal error
+          description: Bad Request - Structural parameter anomalies detected.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
                 missingMasterdata:
-                  summary: Required masterdata part missing
+                  summary: Fatal Error - Missing Masterdata Block
                   value:
                     Status: Fatal Error
                     Transaction_ID: f1cb9d32-7374-4f28-8bb3-d0dceb90c1d6
@@ -430,7 +172,7 @@ paths:
                       Please correct the issues highlighted in the Technical
                       Details and retry your request.
                 invalidIntakeId:
-                  summary: Provided SalesforceIntakeId does not exist
+                  summary: Fatal Error - Intake ID Does Not Exist
                   value:
                     Status: Fatal Error
                     Transaction_ID: d290c0d8-0c4b-49a7-b916-2d1131e7d4af
@@ -444,7 +186,7 @@ paths:
                       Please correct the issues highlighted in the Technical
                       Details and retry your request.
                 noFilesAttached:
-                  summary: SalesforceIntakeId was provided but no files were attached
+                  summary: Fatal Error - Missing File Streams
                   value:
                     Status: Fatal Error
                     Transaction_ID: 0cf998cc-ec9f-49f2-84d1-15ab6f39f0e6
@@ -459,36 +201,18 @@ paths:
                       Please correct the issues highlighted in the Technical
                       Details and retry your request.
         '401':
-          description: Unauthorized - missing or invalid client credentials
-          headers:
-            WWW-Authenticate:
-              schema:
-                type: string
-              description: Basic authentication challenge header
+          description: Unauthorized - Credential verification failed.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/UnauthorizedResponse'
-              examples:
-                missingCredentials:
-                  summary: Authorization header not provided
-                  value:
-                    error: Unauthorized
-                    message: >-
-                      Missing client credentials. Provide Username and Password
-                      using HTTP Basic Authentication.
-                invalidCredentials:
-                  summary: Invalid Username or Password
-                  value:
-                    error: Unauthorized
-                    message: Invalid client credentials. Access denied.
 components:
   securitySchemes:
     basicAuth:
       type: http
       scheme: basic
       description: |
-        HTTP Basic Authentication using vendor-issued client credentials.
+        HTTP Basic Authentication.
         Username = Client ID
         Password = Client Secret
   schemas:
@@ -502,16 +226,10 @@ components:
       properties:
         TransactionId:
           type: string
-          description: Correlation ID for this request
         Status:
           type: string
-          enum:
-            - Accepted
         Message:
           type: string
-          example: >-
-            Party and Intake created successfully. File processing has started
-            in the background.
         IntakeId:
           type: string
     DataOnlySuccessResponse:
@@ -524,16 +242,10 @@ components:
       properties:
         Transaction_Id:
           type: string
-          description: Correlation ID for this request
         Status:
           type: string
-          enum:
-            - Success
         Message:
           type: string
-          example: >-
-            Party and Intake created successfully. Please use this IntakeId for
-            any future document uploads.
         IntakeId:
           type: string
     DuplicateIntakeResponse:
@@ -546,14 +258,10 @@ components:
       properties:
         TransactionId:
           type: string
-          description: Correlation ID for this request
         Status:
           type: string
-          enum:
-            - Duplicate Intake Found
         Message:
           type: string
-          example: Matching intake already exists. No new intake was created.
         IntakeId:
           type: string
     ErrorResponse:
@@ -567,18 +275,12 @@ components:
       properties:
         Status:
           type: string
-          example: Fatal Error
         Transaction_ID:
           type: string
         Message:
           type: string
         Technical_Details:
-          oneOf:
-            - type: string
-            - type: array
-              items:
-                type: object
-                additionalProperties: true
+          type: string
         Suggested_Action:
           type: string
     UnauthorizedResponse:
@@ -589,9 +291,5 @@ components:
       properties:
         error:
           type: string
-          example: Unauthorized
         message:
           type: string
-          example: >-
-            Missing client credentials. Provide Username and Password using HTTP
-            Basic Authentication.
