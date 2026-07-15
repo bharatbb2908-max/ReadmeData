@@ -45,6 +45,6 @@ To ensure a seamless integration, please review the dedicated configuration guid
 - [**Duplicate Record Handling**](doc:duplicate-record-handling)**:** Structural rules regarding the automated 4-point deduplication matching logic to prevent redundant case creation.
 - [**Document Categorization**](doc:document-categorization)**:** The complete mapping index for the numeric file keys (e.g., `101` through `115`, and `999`) required to properly route your attachments.
 - [**Case Types & System Picklists**](doc:case-types-system-picklists)**:** Strict system picklist options for fields such as genders, marital statuses, relationships, states, and supported case types.
-- [**Referrals**](doc:referrals)**:&#x20;**&#x41;n overview of the referral workflow, including the three core interaction patterns for submitting data and documents. This section is your central hub for managing case intake operations. Use this guide to understand how to structure your API requests for transmitting referral data and physical documentation directly into our Salesforce (Litify) engine. Test
+- [**Referrals**](doc:referrals)**:&#x20;**&#x41;n overview of the referral workflow, including the three core interaction patterns for submitting data and documents. This section is your central hub for managing case intake operations. Use this guide to understand how to structure your API requests for transmitting referral data and physical documentation directly into our Salesforce (Litify) engine.
 
 <br />
