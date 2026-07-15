@@ -5,13 +5,15 @@ hidden: false
 metadata:
   robots: index
 ---
-# Active Case Types & System Picklist Schemas
+# Case Types & System Picklists
 
-To preserve system alignment, specific fields inside the `masterdata` JSON block are bound to strict database picklists. The values provided must exactly align with our allowed system strings, including precise case management and character spacing. Mismatched values will trigger an immediate error response.
+When constructing your `masterdata` JSON payload, please note that **certain specific fields** are bound to strict database picklists.
 
-For specific API implementation details and valid string values, please refer to the following documentation pages:
+These specific fields must be addressed with an exact set of permitted values. If you provide an unrecognized string—including incorrect casing or character spacing—the system will reject the payload and return an immediate error response.
 
-- [**Client Demographics & Geographic States**](./demographics-and-states.md) — Valid values for Gender, Marital Status, Relationship to Client, and State.
-- [**Supported Case Types**](/supported-case-types.md) — A complete, comprehensive list of all valid case types for the intake engine.
+To ensure successful API requests and avoid errors, please go through the documentation sections below to see all the restricted fields and their exact allowed values:
+
+- [**Supported Case Types**](./supported-case-types.md) — A complete, comprehensive list of all valid case types for the intake engine.
+- [**Demographics & States**](./demographics-and-states.md) — Valid values for Gender, Marital Status, Relationship to Client, and State.
 
 <br />
