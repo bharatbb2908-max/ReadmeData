@@ -74,21 +74,21 @@ paths:
         {
           "SalesforceIntakeId": "",
           "APIConsumerName": "Test Consumer",
-          "ClientFirstName": "Paul",
-          "ClientLastName": "Smith",
+          "ClientFirstName": "Harris",
+          "ClientLastName": "Matthew",
           "ClientMiddleName": "",
           "ClientDateOfBirth": "1/21/1962",
           "ClientDateOfDeath": "",
           "ClientGender": "Male",
-          "ClientMaritalStatus": "Single",
+          "ClientMaritalStatus": "",
           "ClientPhone": "(555) 555-5555",
           "ClientHomePhone": "",
           "ClientWorkPhone": "",
           "ClientCellPhone": "",
           "ClientLanguage": "English",
           "ClientEmailAddress": "psmith@aol.com",
-          "ExternalGUID": "049344d9-f96d-4b32-92e6-e53450ff3a69",
-          "ReferralSourceID": "049344d9",
+          "ExternalGUID": "049344d9-f96d-4b32-92e6-e53450ff3m79",
+          "ReferralSourceID": "04930wer9",
           "ReferralQuestionnaireOutput": "Test Questions",
           "ClientAddress1": "1235 Principal Way",
           "ClientAddress2": "",
@@ -96,33 +96,131 @@ paths:
           "ClientState": "New York",
           "ClientZip": "18466",
           "ClientSSN": "123-45-6789",
-          "ContactFirstName": "Paul",
-          "ContactLastName": "Smith",
+          "ContactFirstName": "Harris",
+          "ContactLastName": "Matthew",
           "ContactSSN": "123-45-6789",
           "ContactGender": "Male",
           "ContactAddress1": "1235 Principal Way",
           "ContactAddress2": "",
-          "ContactCity": "New York",
-          "ContactState": "New York",
+          "ContactCity": "Tobyhanna",
+          "ContactState": "",
           "ContactZip": "18466",
           "ContactLanguage": "English",
           "RelationshipToClient": "",
-          "ContactPhoneNumber": "(555) 555-1234",
+          "ContactPhoneNumber": "(555) 555-5555",
           "ContactHomePhone": "",
           "ContactWorkPhone": "",
           "ContactCellPhone": "",
           "ContactEmailAddress": "psmith@aol.com",
-          "OtherContacts": [],
-          "Usage": [],
-          "Injury": [],
-          "QuestionnaireData": [],
-          "Comments": "",
+          "OtherContacts": [
+            {
+              "FirstName": "",
+              "LastName": "",
+              "Gender": "",
+              "Email": "",
+              "Address": "",
+              "City": "",
+              "ContactType": "",
+              "HomePhone": "",
+              "WorkPhone": "",
+              "CellPhone": "",
+              "State": "",
+              "ZipCode": "",
+              "RelationshipToClient": ""
+            }
+          ],
+          "Usage": [
+            {
+              "StartDate": "03/04/2000",
+              "StopDate": "05/06/2001",
+              "EntityID": "",
+              "Injury": "",
+              "WellType": "",
+              "WaterBill": "",
+              "WaterTested": "",
+              "Location": "",
+              "PropertyOwner": "",
+              "Name": "",
+              "Source": "",
+              "Address": "",
+              "City": "",
+              "State": "",
+              "ZipCode": ""
+            }
+          ],
+          "Injury": [
+            {
+              "Diagnosis": "Kidney Cancer",
+              "DiagnosisFacility": "",
+              "DiagnosisPhysician": "",
+              "InjuryDate": "",
+              "InjuryAddress": "",
+              "InjuryCity": "",
+              "InjuryState": "",
+              "InjuryZipCode": "",
+              "Stage": "Stage 3",
+              "Treatment": "Chemotherapy",
+              "TreatmentType": "Surgery",
+              "TreatmentDate": "",
+              "TreatmentFacility": "",
+              "TreatmentPhysician": "",
+              "TreatmentAddress": "",
+              "TreatmentCity": "",
+              "TreatmentState": "",
+              "TreatmentZipCode": ""
+            }
+          ],
+          "QuestionnaireData": [
+            {
+              "QuestionnaireID": "a341a000002rCrEAAU",
+              "QuestionID": "a321a000000Hn6QAAS",
+              "Question": "Are you calling for yourself or someone else?",
+              "Answer": "Self"
+            },
+            {
+              "QuestionnaireID": "a341a000002rCrEAAU",
+              "QuestionID": "a321a000000Hn6SAAS",
+              "Question": "Is your loved one alive or deceased?",
+              "Answer": "Alive"
+            },
+            {
+              "QuestionnaireID": "a341a000002rCrEAAU",
+              "QuestionID": "a321a000000HnD4AAK",
+              "Question": "What is the approximate date of death of your loved one?",
+              "Answer": ""
+            },
+            {
+              "QuestionnaireID": "a34UO00000CMcnhYAD",
+              "QuestionID": "a32UO0000011GVBYA2",
+              "Question": "Did the abuse occur in the states of New York, New Jersey, California, or Florida?",
+              "Answer": "New York"
+            },
+            {
+              "QuestionnaireID": "a34UO00000CMcnhYAD",
+              "QuestionID": "a32UO0000011GmvYAE",
+              "Question": "**DO NOT ASK** Did the abuse begin when the victim was under the age of 16?",
+              "Answer": "Yes"
+            },
+            {
+              "QuestionnaireID": "a34UO00000CMcnhYAD",
+              "QuestionID": "a32UO000000r4jpYAA",
+              "Question": "When did the abuse start?",
+              "Answer": "02/01/2018"
+            },
+            {
+              "QuestionnaireID": "a34UO00000CMcnhYAD",
+              "QuestionID": "a32UO000000pKntYAE",
+              "Question": "Was the abuser affiliated with or employed by an institution such as a school, church, etc.?",
+              "Answer": "Yes"
+            }
+          ],
+          "Comments": "lead",
           "RetainerSentDate": "03/19/2025",
           "RetainerSignedDate": "03/21/2025",
           "RetainerReceivedDate": "03/19/2025",
           "Litigation": "PFAS Personal Injury",
           "CampaignCode": "C-10343",
-          "IntakeStatus": "Doc Validation"
+          "IntakeStatus": "retained"
         }
 
         ```
@@ -211,16 +309,166 @@ paths:
                     Stringified JSON block containing client demographics and
                     intake metadata. Reference the Masterdata Sample JSON block
                     in the description above for the exact structure.
-                  example: >-
-                    {"SalesforceIntakeId": "", "ClientFirstName": "Paul",
-                    "ClientLastName": "Smith", "Litigation": "PFAS Personal
-                    Injury", "ReferralSourceID": "049344d9"}
+                  example: |
+                    {
+                      "SalesforceIntakeId": "",
+                      "APIConsumerName": "Test Consumer",
+                      "ClientFirstName": "Harris",
+                      "ClientLastName": "Matthew",
+                      "ClientMiddleName": "",
+                      "ClientDateOfBirth": "1/21/1962",
+                      "ClientDateOfDeath": "",
+                      "ClientGender": "Male",
+                      "ClientMaritalStatus": "",
+                      "ClientPhone": "(555) 555-5555",
+                      "ClientHomePhone": "",
+                      "ClientWorkPhone": "",
+                      "ClientCellPhone": "",
+                      "ClientLanguage": "English",
+                      "ClientEmailAddress": "psmith@aol.com",
+                      "ExternalGUID": "049344d9-f96d-4b32-92e6-e53450ff3m79",
+                      "ReferralSourceID": "04930wer9",
+                      "ReferralQuestionnaireOutput": "Test Questions",
+                      "ClientAddress1": "1235 Principal Way",
+                      "ClientAddress2": "",
+                      "ClientCity": "New York",
+                      "ClientState": "New York",
+                      "ClientZip": "18466",
+                      "ClientSSN": "123-45-6789",
+                      "ContactFirstName": "Harris",
+                      "ContactLastName": "Matthew",
+                      "ContactSSN": "123-45-6789",
+                      "ContactGender": "Male",
+                      "ContactAddress1": "1235 Principal Way",
+                      "ContactAddress2": "",
+                      "ContactCity": "Tobyhanna",
+                      "ContactState": "",
+                      "ContactZip": "18466",
+                      "ContactLanguage": "English",
+                      "RelationshipToClient": "",
+                      "ContactPhoneNumber": "(555) 555-5555",
+                      "ContactHomePhone": "",
+                      "ContactWorkPhone": "",
+                      "ContactCellPhone": "",
+                      "ContactEmailAddress": "psmith@aol.com",
+                      "OtherContacts": [
+                        {
+                          "FirstName": "",
+                          "LastName": "",
+                          "Gender": "",
+                          "Email": "",
+                          "Address": "",
+                          "City": "",
+                          "ContactType": "",
+                          "HomePhone": "",
+                          "WorkPhone": "",
+                          "CellPhone": "",
+                          "State": "",
+                          "ZipCode": "",
+                          "RelationshipToClient": ""
+                        }
+                      ],
+                      "Usage": [
+                        {
+                          "StartDate": "03/04/2000",
+                          "StopDate": "05/06/2001",
+                          "EntityID": "",
+                          "Injury": "",
+                          "WellType": "",
+                          "WaterBill": "",
+                          "WaterTested": "",
+                          "Location": "",
+                          "PropertyOwner": "",
+                          "Name": "",
+                          "Source": "",
+                          "Address": "",
+                          "City": "",
+                          "State": "",
+                          "ZipCode": ""
+                        }
+                      ],
+                      "Injury": [
+                        {
+                          "Diagnosis": "Kidney Cancer",
+                          "DiagnosisFacility": "",
+                          "DiagnosisPhysician": "",
+                          "InjuryDate": "",
+                          "InjuryAddress": "",
+                          "InjuryCity": "",
+                          "InjuryState": "",
+                          "InjuryZipCode": "",
+                          "Stage": "Stage 3",
+                          "Treatment": "Chemotherapy",
+                          "TreatmentType": "Surgery",
+                          "TreatmentDate": "",
+                          "TreatmentFacility": "",
+                          "TreatmentPhysician": "",
+                          "TreatmentAddress": "",
+                          "TreatmentCity": "",
+                          "TreatmentState": "",
+                          "TreatmentZipCode": ""
+                        }
+                      ],
+                      "QuestionnaireData": [
+                        {
+                          "QuestionnaireID": "a341a000002rCrEAAU",
+                          "QuestionID": "a321a000000Hn6QAAS",
+                          "Question": "Are you calling for yourself or someone else?",
+                          "Answer": "Self"
+                        },
+                        {
+                          "QuestionnaireID": "a341a000002rCrEAAU",
+                          "QuestionID": "a321a000000Hn6SAAS",
+                          "Question": "Is your loved one alive or deceased?",
+                          "Answer": "Alive"
+                        },
+                        {
+                          "QuestionnaireID": "a341a000002rCrEAAU",
+                          "QuestionID": "a321a000000HnD4AAK",
+                          "Question": "What is the approximate date of death of your loved one?",
+                          "Answer": ""
+                        },
+                        {
+                          "QuestionnaireID": "a34UO00000CMcnhYAD",
+                          "QuestionID": "a32UO0000011GVBYA2",
+                          "Question": "Did the abuse occur in the states of New York, New Jersey, California, or Florida?",
+                          "Answer": "New York"
+                        },
+                        {
+                          "QuestionnaireID": "a34UO00000CMcnhYAD",
+                          "QuestionID": "a32UO0000011GmvYAE",
+                          "Question": "**DO NOT ASK** Did the abuse begin when the victim was under the age of 16?",
+                          "Answer": "Yes"
+                        },
+                        {
+                          "QuestionnaireID": "a34UO00000CMcnhYAD",
+                          "QuestionID": "a32UO000000r4jpYAA",
+                          "Question": "When did the abuse start?",
+                          "Answer": "02/01/2018"
+                        },
+                        {
+                          "QuestionnaireID": "a34UO00000CMcnhYAD",
+                          "QuestionID": "a32UO000000pKntYAE",
+                          "Question": "Was the abuser affiliated with or employed by an institution such as a school, church, etc.?",
+                          "Answer": "Yes"
+                        }
+                      ],
+                      "Comments": "lead",
+                      "RetainerSentDate": "03/19/2025",
+                      "RetainerSignedDate": "03/21/2025",
+                      "RetainerReceivedDate": "03/19/2025",
+                      "Litigation": "PFAS Personal Injury",
+                      "CampaignCode": "C-10343",
+                      "IntakeStatus": "retained"
+                    }
             encoding:
               masterdata:
                 contentType: application/json
       responses:
         '200':
-          description: Request completed or accepted successfully.
+          description: >-
+            Request accepted or completed successfully depending on routing
+            outcome.
           content:
             application/json:
               schema:
@@ -228,25 +476,122 @@ paths:
                   - $ref: '#/components/schemas/AcceptedResponse'
                   - $ref: '#/components/schemas/DataOnlySuccessResponse'
                   - $ref: '#/components/schemas/DuplicateIntakeResponse'
+              examples:
+                newIntakeWithFilesAccepted:
+                  summary: New intake created, files queued asynchronously
+                  value:
+                    TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
+                    Status: Accepted
+                    Message: >-
+                      Party and Intake created successfully. File processing has
+                      started in the background.
+                    IntakeId: a2pXXXXXXXXXXXXXXX
+                dataOnlySuccess:
+                  summary: New intake created, no files attached
+                  value:
+                    Transaction_Id: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
+                    Status: Success
+                    Message: >-
+                      Party and Intake created successfully. Please use this
+                      IntakeId for any future document uploads.
+                    IntakeId: a2pXXXXXXXXXXXXXXX
+                existingIntakeFilesAccepted:
+                  summary: Existing intake validated, files queued asynchronously
+                  value:
+                    TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
+                    Status: Accepted
+                    Message: >-
+                      Files are being processed in the background for the
+                      provided IntakeId.
+                    IntakeId: a2pXXXXXXXXXXXXXXX
+                duplicateIntakeFound:
+                  summary: Duplicate intake detected, no new intake created
+                  value:
+                    TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
+                    Status: Duplicate Intake Found
+                    Message: Matching intake already exists. No new intake was created.
+                    IntakeId: a2pXXXXXXXXXXXXXXX
         '400':
-          description: Bad Request - Structural parameter anomalies detected.
+          description: Fatal error.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                missingMasterdata:
+                  summary: Required masterdata part missing
+                  value:
+                    Status: Fatal Error
+                    Transaction_ID: f1cb9d32-7374-4f28-8bb3-d0dceb90c1d6
+                    Message: >-
+                      System failed with error type: APP:MISSING_MANIFEST. The
+                      request must include the 'masterdata' JSON block.
+                    Technical_Details: >-
+                      FATAL ERROR: The multipart request is missing the required
+                      'masterdata' JSON part. Cannot determine routing.
+                    Suggested_Action: >-
+                      Please correct the issues highlighted in the Technical
+                      Details and retry your request.
+                invalidIntakeId:
+                  summary: Provided SalesforceIntakeId does not exist
+                  value:
+                    Status: Fatal Error
+                    Transaction_ID: d290c0d8-0c4b-49a7-b916-2d1131e7d4af
+                    Message: >-
+                      System failed with error type: APP:INVALID_INTAKE_ID. The
+                      provided ID does not match an existing record.
+                    Technical_Details: >-
+                      FATAL ERROR: The SalesforceIntakeId provided does not
+                      exist in Salesforce. Upload aborted
+                    Suggested_Action: >-
+                      Please correct the issues highlighted in the Technical
+                      Details and retry your request.
+                noFilesAttached:
+                  summary: SalesforceIntakeId was provided but no files were attached
+                  value:
+                    Status: Fatal Error
+                    Transaction_ID: 0cf998cc-ec9f-49f2-84d1-15ab6f39f0e6
+                    Message: >-
+                      System failed with error type: APP:NO_FILES_ATTACHED. You
+                      provided an Intake ID, but no physical documents were
+                      attached.
+                    Technical_Details: >-
+                      ERROR: An Intake ID was provided, but no files were
+                      attached to process. Request aborted.
+                    Suggested_Action: >-
+                      Please correct the issues highlighted in the Technical
+                      Details and retry your request.
         '401':
-          description: Unauthorized - Credential verification failed.
+          description: Unauthorized - missing or invalid client credentials.
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+              description: Basic authentication challenge header
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/UnauthorizedResponse'
+              examples:
+                missingCredentials:
+                  summary: Authorization header not provided
+                  value:
+                    error: Unauthorized
+                    message: >-
+                      Missing client credentials. Provide Username and Password
+                      using HTTP Basic Authentication.
+                invalidCredentials:
+                  summary: Invalid Username or Password
+                  value:
+                    error: Unauthorized
+                    message: Invalid client credentials. Access denied.
 components:
   securitySchemes:
     basicAuth:
       type: http
       scheme: basic
       description: |
-        HTTP Basic Authentication.
+        HTTP Basic Authentication using vendor-issued client credentials.
         Username = Client ID
         Password = Client Secret
   schemas:
@@ -260,10 +605,16 @@ components:
       properties:
         TransactionId:
           type: string
+          description: Correlation ID for this request
         Status:
           type: string
+          enum:
+            - Accepted
         Message:
           type: string
+          example: >-
+            Party and Intake created successfully. File processing has started
+            in the background.
         IntakeId:
           type: string
     DataOnlySuccessResponse:
@@ -276,10 +627,16 @@ components:
       properties:
         Transaction_Id:
           type: string
+          description: Correlation ID for this request
         Status:
           type: string
+          enum:
+            - Success
         Message:
           type: string
+          example: >-
+            Party and Intake created successfully. Please use this IntakeId for
+            any future document uploads.
         IntakeId:
           type: string
     DuplicateIntakeResponse:
@@ -292,10 +649,14 @@ components:
       properties:
         TransactionId:
           type: string
+          description: Correlation ID for this request
         Status:
           type: string
+          enum:
+            - Duplicate Intake Found
         Message:
           type: string
+          example: Matching intake already exists. No new intake was created.
         IntakeId:
           type: string
     ErrorResponse:
@@ -309,12 +670,18 @@ components:
       properties:
         Status:
           type: string
+          example: Fatal Error
         Transaction_ID:
           type: string
         Message:
           type: string
         Technical_Details:
-          type: string
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: object
+                additionalProperties: true
         Suggested_Action:
           type: string
     UnauthorizedResponse:
@@ -325,5 +692,9 @@ components:
       properties:
         error:
           type: string
+          example: Unauthorized
         message:
           type: string
+          example: >-
+            Missing client credentials. Provide Username and Password using HTTP
+            Basic Authentication.
