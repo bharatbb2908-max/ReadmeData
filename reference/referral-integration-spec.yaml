@@ -16,7 +16,7 @@ paths:
     post:
       tags:
         - Referrals
-      summary: Ingest Partner Referrals and Document Payloads
+      summary: Submit Referrals or Upload Documents
       description: >
         This endpoint processes all partner firm interactions through a unified
         `multipart/form-data` structure. 
@@ -25,21 +25,15 @@ paths:
         ### ⚠️ Integration Notice
 
         Before configuring your application payload, please thoroughly review
-        the dedicated **Guides** in the sidebar to ensure strict data
-        compliance:
+        the dedicated **Guides** for strict data compliance:
 
-        * **Authentication & Security:** Detailed protocols for client
-        credential headers.
+        * [Authentication & Security](doc:authentication-security)
 
-        * **Duplicate Record Handling:** Structural rules regarding the
-        automated 4-point deduplication matching logic.
+        * [Duplicate Record Handling](doc:duplicate-record-handling)
 
-        * **Document Categorization:** The complete mapping index for numeric
-        file keys (`101` through `115`, and `999`).
+        * [Document Categorization](doc:document-categorization)
 
-        * **Validation & Picklist Values:** Strict system picklist options for
-        genders, marital statuses, relationships, states, and supported case
-        types.
+        * [Validation & Picklist Values](doc:validation-picklist-values)
 
 
         ---
@@ -315,160 +309,31 @@ paths:
                       "APIConsumerName": "Test Consumer",
                       "ClientFirstName": "Harris",
                       "ClientLastName": "Matthew",
-                      "ClientMiddleName": "",
-                      "ClientDateOfBirth": "1/21/1962",
-                      "ClientDateOfDeath": "",
-                      "ClientGender": "Male",
-                      "ClientMaritalStatus": "",
-                      "ClientPhone": "(555) 555-5555",
-                      "ClientHomePhone": "",
-                      "ClientWorkPhone": "",
-                      "ClientCellPhone": "",
-                      "ClientLanguage": "English",
-                      "ClientEmailAddress": "psmith@aol.com",
-                      "ExternalGUID": "049344d9-f96d-4b32-92e6-e53450ff3m79",
-                      "ReferralSourceID": "04930wer9",
-                      "ReferralQuestionnaireOutput": "Test Questions",
-                      "ClientAddress1": "1235 Principal Way",
-                      "ClientAddress2": "",
-                      "ClientCity": "New York",
-                      "ClientState": "New York",
-                      "ClientZip": "18466",
-                      "ClientSSN": "123-45-6789",
-                      "ContactFirstName": "Harris",
-                      "ContactLastName": "Matthew",
-                      "ContactSSN": "123-45-6789",
-                      "ContactGender": "Male",
-                      "ContactAddress1": "1235 Principal Way",
-                      "ContactAddress2": "",
-                      "ContactCity": "Tobyhanna",
-                      "ContactState": "",
-                      "ContactZip": "18466",
-                      "ContactLanguage": "English",
-                      "RelationshipToClient": "",
-                      "ContactPhoneNumber": "(555) 555-5555",
-                      "ContactHomePhone": "",
-                      "ContactWorkPhone": "",
-                      "ContactCellPhone": "",
-                      "ContactEmailAddress": "psmith@aol.com",
-                      "OtherContacts": [
-                        {
-                          "FirstName": "",
-                          "LastName": "",
-                          "Gender": "",
-                          "Email": "",
-                          "Address": "",
-                          "City": "",
-                          "ContactType": "",
-                          "HomePhone": "",
-                          "WorkPhone": "",
-                          "CellPhone": "",
-                          "State": "",
-                          "ZipCode": "",
-                          "RelationshipToClient": ""
-                        }
-                      ],
-                      "Usage": [
-                        {
-                          "StartDate": "03/04/2000",
-                          "StopDate": "05/06/2001",
-                          "EntityID": "",
-                          "Injury": "",
-                          "WellType": "",
-                          "WaterBill": "",
-                          "WaterTested": "",
-                          "Location": "",
-                          "PropertyOwner": "",
-                          "Name": "",
-                          "Source": "",
-                          "Address": "",
-                          "City": "",
-                          "State": "",
-                          "ZipCode": ""
-                        }
-                      ],
-                      "Injury": [
-                        {
-                          "Diagnosis": "Kidney Cancer",
-                          "DiagnosisFacility": "",
-                          "DiagnosisPhysician": "",
-                          "InjuryDate": "",
-                          "InjuryAddress": "",
-                          "InjuryCity": "",
-                          "InjuryState": "",
-                          "InjuryZipCode": "",
-                          "Stage": "Stage 3",
-                          "Treatment": "Chemotherapy",
-                          "TreatmentType": "Surgery",
-                          "TreatmentDate": "",
-                          "TreatmentFacility": "",
-                          "TreatmentPhysician": "",
-                          "TreatmentAddress": "",
-                          "TreatmentCity": "",
-                          "TreatmentState": "",
-                          "TreatmentZipCode": ""
-                        }
-                      ],
-                      "QuestionnaireData": [
-                        {
-                          "QuestionnaireID": "a341a000002rCrEAAU",
-                          "QuestionID": "a321a000000Hn6QAAS",
-                          "Question": "Are you calling for yourself or someone else?",
-                          "Answer": "Self"
-                        },
-                        {
-                          "QuestionnaireID": "a341a000002rCrEAAU",
-                          "QuestionID": "a321a000000Hn6SAAS",
-                          "Question": "Is your loved one alive or deceased?",
-                          "Answer": "Alive"
-                        },
-                        {
-                          "QuestionnaireID": "a341a000002rCrEAAU",
-                          "QuestionID": "a321a000000HnD4AAK",
-                          "Question": "What is the approximate date of death of your loved one?",
-                          "Answer": ""
-                        },
-                        {
-                          "QuestionnaireID": "a34UO00000CMcnhYAD",
-                          "QuestionID": "a32UO0000011GVBYA2",
-                          "Question": "Did the abuse occur in the states of New York, New Jersey, California, or Florida?",
-                          "Answer": "New York"
-                        },
-                        {
-                          "QuestionnaireID": "a34UO00000CMcnhYAD",
-                          "QuestionID": "a32UO0000011GmvYAE",
-                          "Question": "**DO NOT ASK** Did the abuse begin when the victim was under the age of 16?",
-                          "Answer": "Yes"
-                        },
-                        {
-                          "QuestionnaireID": "a34UO00000CMcnhYAD",
-                          "QuestionID": "a32UO000000r4jpYAA",
-                          "Question": "When did the abuse start?",
-                          "Answer": "02/01/2018"
-                        },
-                        {
-                          "QuestionnaireID": "a34UO00000CMcnhYAD",
-                          "QuestionID": "a32UO000000pKntYAE",
-                          "Question": "Was the abuser affiliated with or employed by an institution such as a school, church, etc.?",
-                          "Answer": "Yes"
-                        }
-                      ],
-                      "Comments": "lead",
-                      "RetainerSentDate": "03/19/2025",
-                      "RetainerSignedDate": "03/21/2025",
-                      "RetainerReceivedDate": "03/19/2025",
                       "Litigation": "PFAS Personal Injury",
-                      "CampaignCode": "C-10343",
-                      "IntakeStatus": "retained"
+                      "ReferralSourceID": "04930wer9"
                     }
             encoding:
               masterdata:
                 contentType: application/json
       responses:
         '200':
-          description: >-
-            Request accepted or completed successfully depending on routing
-            outcome.
+          description: >
+            Request processed successfully. 
+
+
+            **Possible Outcomes:**
+
+            * **New Intake + Files:** Returns `Accepted` (Intake created, files
+            queued).
+
+            * **New Intake (Data Only):** Returns `Success` (Intake created, no
+            files attached).
+
+            * **Existing Intake + Files:** Returns `Accepted` (Existing Intake
+            validated, files queued).
+
+            * **Duplicate Detected:** Returns `Duplicate Intake Found` (Creation
+            aborted, matching IntakeId returned).
           content:
             application/json:
               schema:
@@ -512,7 +377,18 @@ paths:
                     Message: Matching intake already exists. No new intake was created.
                     IntakeId: a2pXXXXXXXXXXXXXXX
         '400':
-          description: Fatal error.
+          description: >
+            Fatal Error. Structural parameter anomalies detected. 
+
+
+            **Possible Triggers:**
+
+            * Missing `masterdata` JSON block.
+
+            * Invalid or unrecognized `SalesforceIntakeId`.
+
+            * `SalesforceIntakeId` provided, but no files attached to the
+            request.
           content:
             application/json:
               schema:
@@ -529,62 +405,33 @@ paths:
                     Technical_Details: >-
                       FATAL ERROR: The multipart request is missing the required
                       'masterdata' JSON part. Cannot determine routing.
-                    Suggested_Action: >-
-                      Please correct the issues highlighted in the Technical
-                      Details and retry your request.
+                    Suggested_Action: Please ensure the JSON payload is included.
                 invalidIntakeId:
                   summary: Provided SalesforceIntakeId does not exist
                   value:
                     Status: Fatal Error
                     Transaction_ID: d290c0d8-0c4b-49a7-b916-2d1131e7d4af
-                    Message: >-
-                      System failed with error type: APP:INVALID_INTAKE_ID. The
-                      provided ID does not match an existing record.
+                    Message: 'System failed with error type: APP:INVALID_INTAKE_ID.'
                     Technical_Details: >-
                       FATAL ERROR: The SalesforceIntakeId provided does not
-                      exist in Salesforce. Upload aborted
-                    Suggested_Action: >-
-                      Please correct the issues highlighted in the Technical
-                      Details and retry your request.
+                      exist in Salesforce. Upload aborted.
+                    Suggested_Action: Please correct the ID and retry.
                 noFilesAttached:
-                  summary: SalesforceIntakeId was provided but no files were attached
+                  summary: SalesforceIntakeId provided but no files attached
                   value:
                     Status: Fatal Error
                     Transaction_ID: 0cf998cc-ec9f-49f2-84d1-15ab6f39f0e6
-                    Message: >-
-                      System failed with error type: APP:NO_FILES_ATTACHED. You
-                      provided an Intake ID, but no physical documents were
-                      attached.
+                    Message: 'System failed with error type: APP:NO_FILES_ATTACHED.'
                     Technical_Details: >-
                       ERROR: An Intake ID was provided, but no files were
-                      attached to process. Request aborted.
-                    Suggested_Action: >-
-                      Please correct the issues highlighted in the Technical
-                      Details and retry your request.
+                      attached to process.
+                    Suggested_Action: Please attach at least one valid file part.
         '401':
           description: Unauthorized - missing or invalid client credentials.
-          headers:
-            WWW-Authenticate:
-              schema:
-                type: string
-              description: Basic authentication challenge header
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/UnauthorizedResponse'
-              examples:
-                missingCredentials:
-                  summary: Authorization header not provided
-                  value:
-                    error: Unauthorized
-                    message: >-
-                      Missing client credentials. Provide Username and Password
-                      using HTTP Basic Authentication.
-                invalidCredentials:
-                  summary: Invalid Username or Password
-                  value:
-                    error: Unauthorized
-                    message: Invalid client credentials. Access denied.
 components:
   securitySchemes:
     basicAuth:
@@ -605,16 +452,10 @@ components:
       properties:
         TransactionId:
           type: string
-          description: Correlation ID for this request
         Status:
           type: string
-          enum:
-            - Accepted
         Message:
           type: string
-          example: >-
-            Party and Intake created successfully. File processing has started
-            in the background.
         IntakeId:
           type: string
     DataOnlySuccessResponse:
@@ -627,16 +468,10 @@ components:
       properties:
         Transaction_Id:
           type: string
-          description: Correlation ID for this request
         Status:
           type: string
-          enum:
-            - Success
         Message:
           type: string
-          example: >-
-            Party and Intake created successfully. Please use this IntakeId for
-            any future document uploads.
         IntakeId:
           type: string
     DuplicateIntakeResponse:
@@ -649,14 +484,10 @@ components:
       properties:
         TransactionId:
           type: string
-          description: Correlation ID for this request
         Status:
           type: string
-          enum:
-            - Duplicate Intake Found
         Message:
           type: string
-          example: Matching intake already exists. No new intake was created.
         IntakeId:
           type: string
     ErrorResponse:
@@ -670,18 +501,12 @@ components:
       properties:
         Status:
           type: string
-          example: Fatal Error
         Transaction_ID:
           type: string
         Message:
           type: string
         Technical_Details:
-          oneOf:
-            - type: string
-            - type: array
-              items:
-                type: object
-                additionalProperties: true
+          type: string
         Suggested_Action:
           type: string
     UnauthorizedResponse:
@@ -692,9 +517,5 @@ components:
       properties:
         error:
           type: string
-          example: Unauthorized
         message:
           type: string
-          example: >-
-            Missing client credentials. Provide Username and Password using HTTP
-            Basic Authentication.
