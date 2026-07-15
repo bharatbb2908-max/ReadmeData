@@ -16,7 +16,7 @@ paths:
     post:
       tags:
         - Referrals
-      summary: Submit a new referral or upload documents to an existing intake
+      summary: Ingest Partner Referrals and Document Payloads
       description: >
         This endpoint processes all partner firm interactions through a unified
         `multipart/form-data` structure. 
@@ -59,6 +59,73 @@ paths:
         3. **Existing Intake (Documents Only)**
            * *Payload Configuration:* Populate the target 18-character Salesforce record ID within the `SalesforceIntakeId` field of your `masterdata` string, and append physical file streams.
            * *System Action:* Bypasses new account workflows and links files directly to the target case file.
+
+        ---
+
+
+        ### Masterdata Sample JSON
+
+        Below is the complete structure expected in the `masterdata` parameter.
+        You must pass this as a single, stringified JSON object.
+
+
+        ```json
+
+        {
+          "SalesforceIntakeId": "",
+          "APIConsumerName": "Test Consumer",
+          "ClientFirstName": "Paul",
+          "ClientLastName": "Smith",
+          "ClientMiddleName": "",
+          "ClientDateOfBirth": "1/21/1962",
+          "ClientDateOfDeath": "",
+          "ClientGender": "Male",
+          "ClientMaritalStatus": "Single",
+          "ClientPhone": "(555) 555-5555",
+          "ClientHomePhone": "",
+          "ClientWorkPhone": "",
+          "ClientCellPhone": "",
+          "ClientLanguage": "English",
+          "ClientEmailAddress": "psmith@aol.com",
+          "ExternalGUID": "049344d9-f96d-4b32-92e6-e53450ff3a69",
+          "ReferralSourceID": "049344d9",
+          "ReferralQuestionnaireOutput": "Test Questions",
+          "ClientAddress1": "1235 Principal Way",
+          "ClientAddress2": "",
+          "ClientCity": "New York",
+          "ClientState": "New York",
+          "ClientZip": "18466",
+          "ClientSSN": "123-45-6789",
+          "ContactFirstName": "Paul",
+          "ContactLastName": "Smith",
+          "ContactSSN": "123-45-6789",
+          "ContactGender": "Male",
+          "ContactAddress1": "1235 Principal Way",
+          "ContactAddress2": "",
+          "ContactCity": "New York",
+          "ContactState": "New York",
+          "ContactZip": "18466",
+          "ContactLanguage": "English",
+          "RelationshipToClient": "",
+          "ContactPhoneNumber": "(555) 555-1234",
+          "ContactHomePhone": "",
+          "ContactWorkPhone": "",
+          "ContactCellPhone": "",
+          "ContactEmailAddress": "psmith@aol.com",
+          "OtherContacts": [],
+          "Usage": [],
+          "Injury": [],
+          "QuestionnaireData": [],
+          "Comments": "",
+          "RetainerSentDate": "03/19/2025",
+          "RetainerSignedDate": "03/21/2025",
+          "RetainerReceivedDate": "03/19/2025",
+          "Litigation": "PFAS Personal Injury",
+          "CampaignCode": "C-10343",
+          "IntakeStatus": "Doc Validation"
+        }
+
+        ```
       security:
         - basicAuth: []
       requestBody:
@@ -131,9 +198,7 @@ paths:
                 '115':
                   type: string
                   format: binary
-                  description: >-
-                    Optional binary stream for Additional/Supplemental documents
-                    (Category 115).
+                  description: Optional binary stream for Plaintiff FactSheet documents.
                 '999':
                   type: string
                   format: binary
@@ -141,62 +206,15 @@ paths:
                     Optional binary stream for Uncategorized files / ZIP
                     archives.
                 masterdata:
-                  type: object
+                  type: string
                   description: >-
-                    Complete JSON payload containing client demographics and
-                    intake metadata.
-                  example:
-                    SalesforceIntakeId: ''
-                    APIConsumerName: Test Consumer
-                    ClientFirstName: Paul
-                    ClientLastName: Smith
-                    ClientMiddleName: ''
-                    ClientDateOfBirth: 1/21/1962
-                    ClientDateOfDeath: ''
-                    ClientGender: Male
-                    ClientMaritalStatus: Single
-                    ClientPhone: (555) 555-5555
-                    ClientHomePhone: ''
-                    ClientWorkPhone: ''
-                    ClientCellPhone: ''
-                    ClientLanguage: English
-                    ClientEmailAddress: psmith@aol.com
-                    ExternalGUID: 049344d9-f96d-4b32-92e6-e53450ff3a69
-                    ReferralSourceID: 049344d9
-                    ReferralQuestionnaireOutput: Test Questions
-                    ClientAddress1: 1235 Principal Way
-                    ClientAddress2: ''
-                    ClientCity: New York
-                    ClientState: New York
-                    ClientZip: '18466'
-                    ClientSSN: 123-45-6789
-                    ContactFirstName: Paul
-                    ContactLastName: Smith
-                    ContactSSN: 123-45-6789
-                    ContactGender: Male
-                    ContactAddress1: 1235 Principal Way
-                    ContactAddress2: ''
-                    ContactCity: New York
-                    ContactState: New York
-                    ContactZip: '18466'
-                    ContactLanguage: English
-                    RelationshipToClient: ''
-                    ContactPhoneNumber: (555) 555-1234
-                    ContactHomePhone: ''
-                    ContactWorkPhone: ''
-                    ContactCellPhone: ''
-                    ContactEmailAddress: psmith@aol.com
-                    OtherContacts: []
-                    Usage: []
-                    Injury: []
-                    QuestionnaireData: []
-                    Comments: ''
-                    RetainerSentDate: 03/19/2025
-                    RetainerSignedDate: 03/21/2025
-                    RetainerReceivedDate: 03/19/2025
-                    Litigation: PFAS Personal Injury
-                    CampaignCode: C-10343
-                    IntakeStatus: Doc Validation
+                    Stringified JSON block containing client demographics and
+                    intake metadata. Reference the Masterdata Sample JSON block
+                    in the description above for the exact structure.
+                  example: >-
+                    {"SalesforceIntakeId": "", "ClientFirstName": "Paul",
+                    "ClientLastName": "Smith", "Litigation": "PFAS Personal
+                    Injury", "ReferralSourceID": "049344d9"}
             encoding:
               masterdata:
                 contentType: application/json
