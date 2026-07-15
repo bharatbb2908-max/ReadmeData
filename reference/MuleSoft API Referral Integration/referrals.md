@@ -30,4 +30,4 @@ To ensure successful API requests and avoid errors, please go through the docume
 
 ## Next Steps
 
-To begin your integration, navigate to the **[Submit Referrals or Upload Documents](doc:submit-referrals-or-upload-documents)** endpoint in the sidebar. We recommend reviewing the **[Document Categorization](doc:document-categorization)** guide before your first submission to ensure you are using the correct numeric keys (e.g., `101`, `115`, `999`) to route your attachments correctly to our Salesforce objects.
+To begin your integration, navigate to the [**Submit Referrals or Upload Documents**](doc:post_v1-referralstest)**&#x20;**&#x65;ndpoint in the sidebar. We recommend reviewing the **[Document Categorization](doc:document-categorization)** guide before your first submission to ensure you are using the correct numeric keys (e.g., `101`, `115`, `999`) to route your attachments correctly to our Salesforce objects.
