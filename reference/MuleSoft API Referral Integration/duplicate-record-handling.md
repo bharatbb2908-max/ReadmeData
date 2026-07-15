@@ -35,4 +35,15 @@ When a duplicate profile is detected during new record generation, the API grace
   - `Message: "Matching intake already exists. No new intake was created."`
 - **ID Recovery:** The response explicitly passes back the existing `IntakeId` of the original matching record. This allows your application to automatically capture the correct target ID and seamlessly pivot to Use Case 3 (Existing Intake - Documents Only) for any current or future file uploads.
 
+> **Example API Response (Duplicate Found)**
+>
+> ```json
+> {
+>   "TransactionId": "7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX",
+>   "Status": "Duplicate Intake Found",
+>   "Message": "Matching intake already exists. No new intake was created.",
+>   "IntakeId": "a2pXXXXXXXXXXXXXXX"
+> }
+> ```
+
 <br />
