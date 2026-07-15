@@ -25,15 +25,23 @@ paths:
         ### ⚠️ Integration Notice
 
         Before configuring your application payload, please thoroughly review
-        the dedicated **Guides** for strict data compliance:
+        the dedicated **Guides** in the sidebar to ensure strict data
+        compliance:
 
-        * [Authentication & Security](doc:authentication-security)
+        * **[Authentication & Security](doc:authentication-security):** Detailed
+        protocols for client credential headers.
 
-        * [Duplicate Record Handling](doc:duplicate-record-handling)
+        * **[Duplicate Record Handling](doc:duplicate-record-handling):**
+        Structural rules regarding the automated 4-point deduplication matching
+        logic.
 
-        * [Document Categorization](doc:document-categorization)
+        * **[Document Categorization](doc:document-categorization):** The
+        complete mapping index for numeric file keys (`101` through `115`, and
+        `999`).
 
-        * [Validation & Picklist Values](doc:validation-picklist-values)
+        * **[Validation & Picklist Values](doc:validation-picklist-values):**
+        Strict system picklist options for genders, marital statuses,
+        relationships, states, and supported case types.
 
 
         ---
@@ -43,14 +51,17 @@ paths:
 
 
         1. **New Intake (Data + Documents)**
+           * *When to use this:* If you want to send a new referral and want to submit physical documents alongside it, you need to use this approach by attaching both the master payload and the docs together.
            * *Payload Configuration:* Set `SalesforceIntakeId` to `""` (blank) within the `masterdata` block and append physical file streams to their corresponding category number keys.
            * *System Action:* Asynchronously creates records and triggers the file categorization queue.
 
         2. **New Intake (Data Only)**
+           * *When to use this:* If you only want to send the referral data without any accompanying files.
            * *Payload Configuration:* Set `SalesforceIntakeId` to `""` (blank) within the `masterdata` block and attach absolutely no file parts to the multipart array.
            * *System Action:* Performs synchronous data validation and returns the newly generated `IntakeId`.
 
         3. **Existing Intake (Documents Only)**
+           * *When to use this:* If you want to upload new documents to a referral that has already been created in our system.
            * *Payload Configuration:* Populate the target 18-character Salesforce record ID within the `SalesforceIntakeId` field of your `masterdata` string, and append physical file streams.
            * *System Action:* Bypasses new account workflows and links files directly to the target case file.
 
