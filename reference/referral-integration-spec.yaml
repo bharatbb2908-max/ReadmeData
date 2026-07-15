@@ -35,7 +35,7 @@ paths:
         automated 4-point deduplication matching logic.
 
         * **Document Categorization:** The complete mapping index for numeric
-        file keys (`101` through `114`, and `999`).
+        file keys (`101` through `115`, and `999`).
 
         * **Validation & Picklist Values:** Strict system picklist options for
         genders, marital statuses, relationships, states, and supported case
@@ -48,15 +48,15 @@ paths:
         ### The 3 Core Integration Use Cases
 
 
-        1. **Use Case 1: New Intake (Data + Documents)**
+        1. **New Intake (Data + Documents)**
            * *Payload Configuration:* Set `SalesforceIntakeId` to `""` (blank) within the `masterdata` block and append physical file streams to their corresponding category number keys.
            * *System Action:* Asynchronously creates records and triggers the file categorization queue.
 
-        2. **Use Case 2: New Intake (Data Only)**
+        2. **New Intake (Data Only)**
            * *Payload Configuration:* Set `SalesforceIntakeId` to `""` (blank) within the `masterdata` block and attach absolutely no file parts to the multipart array.
            * *System Action:* Performs synchronous data validation and returns the newly generated `IntakeId`.
 
-        3. **Use Case 3: Existing Intake (Documents Only)**
+        3. **Existing Intake (Documents Only)**
            * *Payload Configuration:* Populate the target 18-character Salesforce record ID within the `SalesforceIntakeId` field of your `masterdata` string, and append physical file streams.
            * *System Action:* Bypasses new account workflows and links files directly to the target case file.
       security:
@@ -78,6 +78,62 @@ paths:
                   type: string
                   format: binary
                   description: Optional binary stream for Correspondence documents.
+                '103':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for Death Certificate documents.
+                '104':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for Form DD 214 documents.
+                '105':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for Form DD 2870 documents.
+                '106':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for HIPAA - Plaintiff documents.
+                '107':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for HIPAA - VA documents.
+                '108':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for HITECH HIPAA documents.
+                '109':
+                  type: string
+                  format: binary
+                  description: >-
+                    Optional binary stream for Medical Records (Client)
+                    documents.
+                '110':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for Referral HIPAA documents.
+                '111':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for Referral Questionnaire documents.
+                '112':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for Retainer documents.
+                '113':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for Retainer Addendum documents.
+                '114':
+                  type: string
+                  format: binary
+                  description: Optional binary stream for SF-180 Form documents.
+                '115':
+                  type: string
+                  format: binary
+                  description: >-
+                    Optional binary stream for Additional/Supplemental documents
+                    (Category 115).
                 '999':
                   type: string
                   format: binary
@@ -85,29 +141,68 @@ paths:
                     Optional binary stream for Uncategorized files / ZIP
                     archives.
                 masterdata:
-                  type: string
+                  type: object
                   description: >-
-                    Stringified JSON block containing client demographics and
+                    Complete JSON payload containing client demographics and
                     intake metadata.
-                  example: |
-                    {
-                      "SalesforceIntakeId": "",
-                      "APIConsumerName": "Test Consumer",
-                      "ClientFirstName": "Paul",
-                      "ClientLastName": "Smith",
-                      "ClientDateOfBirth": "1/21/1962",
-                      "ClientGender": "Male",
-                      "ClientMaritalStatus": "Single",
-                      "ClientPhone": "(555) 555-5555",
-                      "ClientEmailAddress": "psmith@aol.com",
-                      "ReferralSourceID": "049344d9",
-                      "Litigation": "PFAS Personal Injury"
-                    }
+                  example:
+                    SalesforceIntakeId: ''
+                    APIConsumerName: Test Consumer
+                    ClientFirstName: Paul
+                    ClientLastName: Smith
+                    ClientMiddleName: ''
+                    ClientDateOfBirth: 1/21/1962
+                    ClientDateOfDeath: ''
+                    ClientGender: Male
+                    ClientMaritalStatus: Single
+                    ClientPhone: (555) 555-5555
+                    ClientHomePhone: ''
+                    ClientWorkPhone: ''
+                    ClientCellPhone: ''
+                    ClientLanguage: English
+                    ClientEmailAddress: psmith@aol.com
+                    ExternalGUID: 049344d9-f96d-4b32-92e6-e53450ff3a69
+                    ReferralSourceID: 049344d9
+                    ReferralQuestionnaireOutput: Test Questions
+                    ClientAddress1: 1235 Principal Way
+                    ClientAddress2: ''
+                    ClientCity: New York
+                    ClientState: New York
+                    ClientZip: '18466'
+                    ClientSSN: 123-45-6789
+                    ContactFirstName: Paul
+                    ContactLastName: Smith
+                    ContactSSN: 123-45-6789
+                    ContactGender: Male
+                    ContactAddress1: 1235 Principal Way
+                    ContactAddress2: ''
+                    ContactCity: New York
+                    ContactState: New York
+                    ContactZip: '18466'
+                    ContactLanguage: English
+                    RelationshipToClient: ''
+                    ContactPhoneNumber: (555) 555-1234
+                    ContactHomePhone: ''
+                    ContactWorkPhone: ''
+                    ContactCellPhone: ''
+                    ContactEmailAddress: psmith@aol.com
+                    OtherContacts: []
+                    Usage: []
+                    Injury: []
+                    QuestionnaireData: []
+                    Comments: ''
+                    RetainerSentDate: 03/19/2025
+                    RetainerSignedDate: 03/21/2025
+                    RetainerReceivedDate: 03/19/2025
+                    Litigation: PFAS Personal Injury
+                    CampaignCode: C-10343
+                    IntakeStatus: Doc Validation
+            encoding:
+              masterdata:
+                contentType: application/json
       responses:
         '200':
-          description: >-
-            Request completed or accepted successfully. Select an execution
-            state to view expected shapes.
+          description: Request completed or accepted successfully.
           content:
             application/json:
               schema:
@@ -115,91 +210,12 @@ paths:
                   - $ref: '#/components/schemas/AcceptedResponse'
                   - $ref: '#/components/schemas/DataOnlySuccessResponse'
                   - $ref: '#/components/schemas/DuplicateIntakeResponse'
-              examples:
-                newIntakeWithFilesAccepted:
-                  summary: Success - New Intake + Files Accepted
-                  value:
-                    TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
-                    Status: Accepted
-                    Message: >-
-                      Party and Intake created successfully. File processing has
-                      started in the background.
-                    IntakeId: a2pXXXXXXXXXXXXXXX
-                dataOnlySuccess:
-                  summary: Success - Intake Created (No Files)
-                  value:
-                    Transaction_Id: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
-                    Status: Success
-                    Message: >-
-                      Party and Intake created successfully. Please use this
-                      IntakeId for any future document uploads.
-                    IntakeId: a2pXXXXXXXXXXXXXXX
-                existingIntakeFilesAccepted:
-                  summary: Success - Existing Intake Files Ingested
-                  value:
-                    TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
-                    Status: Accepted
-                    Message: >-
-                      Files are being processed in the background for the
-                      provided IntakeId.
-                    IntakeId: a2pXXXXXXXXXXXXXXX
-                duplicateIntakeFound:
-                  summary: Deduplication - Matching Record Located
-                  value:
-                    TransactionId: 7be9XXXX-XXXX-XXXX-XXXX-8a4b4bdXXXXXX
-                    Status: Duplicate Intake Found
-                    Message: Matching intake already exists. No new intake was created.
-                    IntakeId: a2pXXXXXXXXXXXXXXX
         '400':
           description: Bad Request - Structural parameter anomalies detected.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-              examples:
-                missingMasterdata:
-                  summary: Fatal Error - Missing Masterdata Block
-                  value:
-                    Status: Fatal Error
-                    Transaction_ID: f1cb9d32-7374-4f28-8bb3-d0dceb90c1d6
-                    Message: >-
-                      System failed with error type: APP:MISSING_MANIFEST. The
-                      request must include the 'masterdata' JSON block.
-                    Technical_Details: >-
-                      FATAL ERROR: The multipart request is missing the required
-                      'masterdata' JSON part. Cannot determine routing.
-                    Suggested_Action: >-
-                      Please correct the issues highlighted in the Technical
-                      Details and retry your request.
-                invalidIntakeId:
-                  summary: Fatal Error - Intake ID Does Not Exist
-                  value:
-                    Status: Fatal Error
-                    Transaction_ID: d290c0d8-0c4b-49a7-b916-2d1131e7d4af
-                    Message: >-
-                      System failed with error type: APP:INVALID_INTAKE_ID. The
-                      provided ID does not match an existing record.
-                    Technical_Details: >-
-                      FATAL ERROR: The SalesforceIntakeId provided does not
-                      exist in Salesforce. Upload aborted
-                    Suggested_Action: >-
-                      Please correct the issues highlighted in the Technical
-                      Details and retry your request.
-                noFilesAttached:
-                  summary: Fatal Error - Missing File Streams
-                  value:
-                    Status: Fatal Error
-                    Transaction_ID: 0cf998cc-ec9f-49f2-84d1-15ab6f39f0e6
-                    Message: >-
-                      System failed with error type: APP:NO_FILES_ATTACHED. You
-                      provided an Intake ID, but no physical documents were
-                      attached.
-                    Technical_Details: >-
-                      ERROR: An Intake ID was provided, but no files were
-                      attached to process. Request aborted.
-                    Suggested_Action: >-
-                      Please correct the issues highlighted in the Technical
-                      Details and retry your request.
         '401':
           description: Unauthorized - Credential verification failed.
           content:
